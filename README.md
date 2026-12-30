@@ -73,6 +73,6 @@ In System Settings → Notifications, select **OCM** to enable banners and Notif
 
 On macOS, `sh scripts/build-app.sh` builds the universal desktop app at `app/build/OCM.app`. To build an installable CLI from source, run the same command before building the Go executable so it embeds the signed app. Normal Go tests can run without building the notifier.
 
-Release packaging downloads the pinned signed notifier and verifies its checksum and source inputs. When `app/` or `scripts/build-app.sh` changes, run the **Build notifier** workflow with a new `notifier-vN` tag, then update `notifier.lock` with the pin printed by the workflow. Helper releases are excluded from the latest app release.
+Release packaging downloads the pinned signed notifier and verifies its checksum and source inputs. When `app/` or `scripts/build-app.sh` changes, run the **Build notifier** workflow on the pull request branch with a new `notifier-vN` tag, then update `notifier.lock` with the pin printed by the workflow before merging. Helper releases are excluded from the latest app release.
 
 Install the Go version specified by `go.mod` and run `go test -race ./...` and `go vet ./...`. A canonical version tag triggers the release workflow, which publishes macOS Apple Silicon and Intel archives and `checksums.txt` after checks pass.
